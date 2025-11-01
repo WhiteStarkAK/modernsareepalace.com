@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Saree Palace - Where Tradition Meets Timeless Elegance</title>
+    <!-- Favicon Link -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (body) and Merriweather (headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <!-- GSAP for animations (optional, but adds smoothness) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        /* --- Custom Brand Colors & Fonts --- */
+        :root {
+            --brand-primary: #6D291E;  /* Deep, elegant maroon */
+            --brand-secondary: #EAA800; /* Rich gold/amber */
+            --brand-cream: #FDFBF5;   /* A very light, warm cream */
+            --brand-dark: #2a2a2a;    /* Dark text for readability */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--brand-dark);
+            background-color: var(--brand-cream);
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+        
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Merriweather', serif;
+        }
+        
+        /* --- Tailwind Color Integration --- */
+        .bg-brand-primary { background-color: var(--brand-primary); }
+        .text-brand-primary { color: var(--brand-primary); }
+        .border-brand-primary { border-color: var(--brand-primary); }
+        
+        .bg-brand-secondary { background-color: var(--brand-secondary); }
+        .text-brand-secondary { color: var(--brand-secondary); }
+        
+        .bg-brand-cream { background-color: var(--brand-cream); }
+        
+        /* --- Navigation Styles --- */
+        .nav-link {
+            position: relative;
+            color: #333;
+            text-decoration: none;
+            padding-bottom: 8px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--brand-secondary);
+            transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--brand-primary);
+        }
+        
+        /* --- Page Load Animation --- */
+        .page-content {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* --- Hero Text Animation --- */
+        .hero-content h1 {
+            animation: slideInUp 1s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards;
+            opacity: 0;
+        }
+        .hero-content p {
+            animation: slideInUp 1s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
+            opacity: 0;
+        }
+        .hero-content .hero-button {
+            animation: slideInUp 1s cubic-bezier(0.25, 1, 0.5, 1) 0.6s forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Gallery Image Hover Effect --- */
+        .gallery-item {
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        .gallery-item img {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- Modal Animation --- */
+        #product-modal {
+            transition: opacity 0.3s ease-out;
+        }
+        #modal-content-box {
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+        #product-modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #product-modal.hidden #modal-content-box {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        #product-modal:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #product-modal:not(.hidden) #modal-content-box {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* --- NEW: Scrolling Background Animation --- */
+        @keyframes scrollBgLeftToRight {
+            0% { background-position: 0 0; }
+            100% { background-position: 1000px 0; } /* Positive value moves it right */
+        }
+
+        .scrolling-bg-section {
+            height: 300px; 
+            /* This image should be a repeating pattern */
+            background-image: url('assets/hero_bg.jpeg'); 
+            background-color: var(--brand-primary); /* Fallback color if image fails */
+            background-size: auto 100%; /* Covers full height, width is auto for repeating */
+            background-repeat: repeat-x;
+            animation: scrollBgLeftToRight 40s linear infinite; /* 40s duration, adjust as needed */
+            border-top: 4px solid var(--brand-secondary);
+            border-bottom: 4px solid var(--brand-secondary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        /* Overlay to darken the bg image so text is readable */
+        .scrolling-bg-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(42, 42, 42, 0.4); /* Dark overlay */
+            z-index: 1;
+        }
+        /* Ensure content is above the overlay */
+        .scrolling-bg-section > * {
+            position: relative;
+            z-index: 2;
+        }
+
+    </style>
+</head>
+<body class="bg-brand-cream">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/90 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold font-serif text-brand-primary" onclick="showPage('home-page')">
+                <!-- Replaced text with logo image -->
+                <img src="assets/logo.png" alt="Modern Saree Palace Logo" class="h-10 w-auto" 
+                     onerror="this.style.display='none'; this.parentElement.innerHTML = 'Modern Saree Palace';">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center space-x-6">
+                <a href="#" id="nav-home-page" class="nav-link" onclick="event.preventDefault(); showPage('home-page')">Home</a>
+                <a href="#" id="nav-about-page" class="nav-link" onclick="event.preventDefault(); showPage('about-page')">About Us</a>
+                <!-- Dropdown for Collections -->
+                <div class="relative group">
+                    <button id="nav-collections" class="nav-link flex items-center">
+                        Our Collections
+                        <svg class="w-4 h-4 ml-1 transform group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="absolute left-0 mt-0 w-56 bg-white rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-hover:mt-2 transition-all duration-300 z-10">
+                        <a href="#" id="nav-sarees-page" class="block px-5 py-3 text-gray-700 hover:bg-brand-cream hover:text-brand-primary" onclick="event.preventDefault(); showPage('sarees-page')">Sarees</a>
+                        <a href="#" id="nav-kurtis-page" class="block px-5 py-3 text-gray-700 hover:bg-brand-cream hover:text-brand-primary" onclick="event.preventDefault(); showPage('kurtis-page')">Kurtis</a>
+                        <a href="#" id="nav-churidars-page" class="block px-5 py-3 text-gray-700 hover:bg-brand-cream hover:text-brand-primary" onclick="event.preventDefault(); showPage('churidars-page')">Churidars</a>
+                        <a href="#" id="nav-benarasi-page" class="block px-5 py-3 text-gray-700 hover:bg-brand-cream hover:text-brand-primary" onclick="event.preventDefault(); showPage('benarasi-page')">Wedding Benarasi</a>
+                    </div>
+                </div>
+                <a href="#" id="nav-visit-page" class="nav-link" onclick="event.preventDefault(); showPage('visit-page')">Visit Us</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="lg:hidden text-brand-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white shadow-lg absolute top-full left-0 w-full z-40">
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('home-page'); closeMenu();">Home</a>
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('about-page'); closeMenu();">About Us</a>
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('sarees-page'); closeMenu();">Sarees</a>
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('kurtis-page'); closeMenu();">Kurtis</a>
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('churidars-page'); closeMenu();">Churidars</a>
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('benarasi-page'); closeMenu();">Wedding Benarasi</a>
+            <a href="#" class="block px-6 py-4 text-gray-700 hover:bg-brand-cream" onclick="event.preventDefault(); showPage('visit-page'); closeMenu();">Visit Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 
+          PAGE: HOME 
+        -->
+        <section id="home-page" class="page-content">
+            <!-- Hero Section -->
+            <div class="relative h-[85vh] min-h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
+                <!-- Background Image -->
+                <img src="assets/hero_bg.jpeg" 
+                     onerror="this.src='https://placehold.co/1800x1000/6D291E/FDFBF5?text=Modern+Saree+Palace'" 
+                     alt="Elegant fabrics at Modern Saree Palace"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-black/50"></div>
+                
+                <div class="relative z-10 p-6 max-w-4xl hero-content">
+                    <h1 class="text-5xl md:text-7xl font-bold font-serif mb-6 leading-tight">Where Tradition Meets Timeless Elegance</h1>
+                    <p class="text-xl md:text-2xl mb-10 opacity-90">Modern Saree Palace — North Bengal's Trusted Destination for Handpicked Sarees, Kurtis, and Bridal Benarasi</p>
+                    <button onclick="showPage('sarees-page')" class="hero-button bg-brand-secondary text-brand-primary font-bold py-3 px-10 rounded-lg text-lg hover:bg-amber-400 transition duration-300 transform hover:scale-105 shadow-lg">
+                        Discover Our Collection
+                    </button>
+                </div>
+            </div>
+
+            <!-- Introduction Paragraph -->
+            <div class="container mx-auto px-6 py-20 text-center max-w-4xl">
+                <p class="text-lg md:text-xl leading-relaxed text-gray-700">
+                    Welcome to Modern Saree Palace, a family-owned heritage boutique nestled in the heart of North Bengal. For generations, we have been curating exquisite ethnic wear that celebrates the rich tapestry of our region's diverse cultures... Every piece is chosen with care, honoring craftsmanship while embracing contemporary style. We invite you to discover fabrics that tell stories, colors that captivate, and designs that become part of your most cherished memories.
+                </p>
+            </div>
+
+            <!-- Our Collections Section (Home Page Preview) -->
+            <div class="bg-white py-20">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold font-serif text-center text-brand-primary mb-16">Our Collections</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Collection Card: Sarees (Not clickable for modal) -->
+                        <div class="bg-brand-cream rounded-lg shadow-lg overflow-hidden text-center cursor-pointer gallery-item" onclick="showPage('sarees-page')">
+                            <img src="assets/saree.jpeg" 
+                                 onerror="this.src='https://placehold.co/600x400/6D291E/FDFBF5?text=Sarees'" 
+                                 alt="Sarees Collection" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-serif font-bold text-brand-primary mb-2">Sarees</h3>
+                                <p class="text-gray-700 mb-4">Drape Yourself in Grace. From everyday cotton to silk masterpieces.</p>
+                                <span class="font-semibold text-brand-secondary">Explore More &rarr;</span>
+                            </div>
+                        </div>
+                        <!-- Collection Card: Kurtis (Not clickable for modal) -->
+                        <div class="bg-brand-cream rounded-lg shadow-lg overflow-hidden text-center cursor-pointer gallery-item" onclick="showPage('kurtis-page')">
+                            <img src="assets/kurti.jpeg" 
+                                 onerror="this.src='https://placehold.co/600x400/6D291E/FDFBF5?text=Kurtis'" 
+                                 alt="Kurtis Collection" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-serif font-bold text-brand-primary mb-2">Kurtis</h3>
+                                <p class="text-gray-700 mb-4">Effortless Style, Every Day. Contemporary cuts meet traditional embroidery.</p>
+                                <span class="font-semibold text-brand-secondary">Explore More &rarr;</span>
+                            </div>
+                        </div>
+                        <!-- Collection Card: Churidars (Not clickable for modal) -->
+                        <div class="bg-brand-cream rounded-lg shadow-lg overflow-hidden text-center cursor-pointer gallery-item" onclick="showPage('churidars-page')">
+                            <img src="assets/churidar.jpeg" 
+                                 onerror="this.src='https://placehold.co/600x400/6D291E/FDFBF5?text=Churidars'" 
+                                 alt="Churidars Collection" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-serif font-bold text-brand-primary mb-2">Churidars</h3>
+                                <p class="text-gray-700 mb-4">The Perfect Complement. Beautifully tailored sets for any occasion.</p>
+                                <span class="font-semibold text-brand-secondary">Explore More &rarr;</span>
+                            </div>
+                        </div>
+                        <!-- Collection Card: Wedding Benarasi (Not clickable for modal) -->
+                        <div class="bg-brand-cream rounded-lg shadow-lg overflow-hidden text-center cursor-pointer gallery-item" onclick="showPage('benarasi-page')">
+                            <img src="assets/bidal.jpeg" 
+                                 onerror="this.src='https://placehold.co/600x400/6D291E/FDFBF5?text=Bridal'" 
+                                 alt="Wedding Benarasi Collection" class="w-full h-64 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-serif font-bold text-brand-primary mb-2">Wedding Benarasi</h3>
+                                <p class="text-gray-700 mb-4">Your Dream Bridal Collection. Opulent, pure silk and intricate zari.</p>
+                                <span class="font-semibold text-brand-secondary">Explore More &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us Section -->
+            <div class="py-20">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold font-serif text-center text-brand-primary mb-16">Why Choose Us</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                        <div>
+                            <div class="flex justify-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-brand-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-primary mb-3">Heritage You Can Trust</h3>
+                            <p class="text-gray-700">A family legacy built on authenticity and deep respect for North Bengal's multicultural fabric (Bengali, Rajbangshi, Bodo, Nepali).</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-brand-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg></div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-primary mb-3">Handpicked with Care</h3>
+                            <p class="text-gray-700">Every piece is personally selected for its craftsmanship, fabric quality, and timeless appeal. We believe in curating, not just selling.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-center mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-brand-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg></div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-primary mb-3">Experience Before You Choose</h3>
+                            <p class="text-gray-700">Our store is your space to explore, feel the textures, see the true colors, and find exactly what speaks to your heart.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NEW: Scrolling BG Section -->
+            <div class="scrolling-bg-section my-20">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4">
+                    Timeless Weaves, Modern Grace
+                </h2>
+            </div>
+            
+            <!-- Visit Us CTA -->
+            <div class="bg-brand-primary text-white py-24 text-center">
+                <div class="container mx-auto px-6 max-w-3xl">
+                    <h2 class="text-4xl font-bold font-serif mb-6">Visit Our Store</h2>
+                    <p class="text-lg leading-relaxed mb-10 opacity-90">
+                        There's something magical about discovering the perfect saree in person. At Modern Saree Palace, we believe fashion is an experience. Visit us in North Bengal and let our family help you find pieces that become part of your story.
+                    </p>
+                    <button onclick="showPage('visit-page')" class="bg-white text-brand-primary font-bold py-3 px-10 rounded-lg text-lg hover:bg-brand-cream transition duration-300 transform hover:scale-105 shadow-lg">
+                        Find Our Location
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PAGE: ABOUT US
+        -->
+        <section id="about-page" class="page-content hidden">
+            <div class="container mx-auto px-6 py-20">
+                <h1 class="text-5xl font-bold font-serif text-center text-brand-primary mb-20">Our Story & Mission</h1>
+                
+                <div class="flex flex-col lg:flex-row items-center gap-12 mb-20">
+                    <div class="lg:w-1/2">
+                        <img src="assets/ABOUT (1).jpeg" 
+                             onerror="this.src='https://placehold.co/800x600/EAA800/2a2a2a?text=Our+Heritage'" 
+                             alt="Interior of Modern Saree Palace" 
+                             class="rounded-lg shadow-xl w-full h-auto object-cover gallery-item">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-4xl font-serif font-bold text-brand-primary mb-6">Our Story</h2>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                            Modern Saree Palace was born from a dream passed down through generations. What began as a small family endeavor has blossomed into a trusted destination where tradition is honored and every customer is treated like family. Our roots run deep in this land, celebrating its Bengali heritage, Rajbangshi pride, Bodo artistry, Nepali warmth, and the vibrant spirit of our tribal communities.
+                        </p>
+                        <p class="text-gray-700 text-lg leading-relaxed">
+                            A saree isn't just six yards of fabric — it's the confidence you wear to a wedding, the comfort you seek on a festive morning, the heirloom you pass to your daughter. This understanding guides every decision we make.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-12 py-16 bg-white rounded-lg shadow-lg p-8 md:p-12">
+                    <div class="lg:w-1/2">
+                        <img src="assets/ABOUT (2).jpeg" 
+                             onerror="this.src='https://placehold.co/800x600/6D291E/FDFBF5?text=Craftsmanship'" 
+                             alt="Artisan weaving a traditional saree" 
+                             class="rounded-lg shadow-xl w-full h-auto object-cover gallery-item">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h2 class="text-4xl font-serif font-bold text-brand-primary mb-6">Our Mission</h2>
+                        <p class="text-gray-700 text-lg leading-relaxed">
+                            At Modern Saree Palace, we believe that traditional artistry and modern taste are partners. Our mission is to preserve the authenticity of handloom weaving and embroidery while presenting them in ways that resonate with today's woman. Whether you're seeking a classic Baluchari, a contemporary kurti, or the Benarasi of your bridal dreams, we're here to bridge generations through textile excellence.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- NEW: Scrolling BG Section -->
+                <div class="scrolling-bg-section mt-20">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4">
+                        Celebrating North Bengal's Heritage
+                    </h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PAGE: SAREES
+        -->
+        <section id="sarees-page" class="page-content hidden">
+            <div class="container mx-auto px-6 py-20">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h1 class="text-5xl font-bold font-serif text-brand-primary mb-6">Sarees — Poetry in Every Drape</h1>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Our saree collection is a celebration of regional artistry and timeless elegance. Discover soft Bengali cottons, vibrant Rajbangshi-inspired prints, lustrous silks, and contemporary designs. Each saree tells a story — come find yours.
+                    </p>
+                </div>
+
+                <!-- NEW: Scrolling BG Section -->
+                <div class="scrolling-bg-section mb-16">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4">
+                        Draped in Elegance
+                    </h2>
+                </div>
+
+                <!-- Saree Gallery -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Add your 30+ saree images here. I've added 12 placeholders. -->
+                    <!-- YOU CAN EDIT data-name, data-price, and data-description for each item -->
+                    <div class="gallery-item cursor-pointer" data-name="Classic Red Benarasi" data-price="₹14,999" data-description="A stunning hand-woven Classic Red Benarasi silk saree, perfect for weddings and grand celebrations. Features intricate gold zari work." data-img-src="assets/1.jpeg">
+                        <img src="assets/1.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+1'" alt="Saree 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Bengal Cotton Tant" data-price="₹1,899" data-description="Lightweight and elegant Bengal cotton tant saree. Ideal for daily wear, featuring a traditional woven border." data-img-src="assets/2.jpeg">
+                        <img src="assets/2.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+2'" alt="Saree 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Tussar Silk Saree" data-price="₹4,500" data-description="An authentic Tussar silk saree with a natural golden sheen. Known for its rich texture and hand-painted motifs." data-img-src="assets/3.jpeg">
+                        <img src="assets/3.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+3'" alt="Saree 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Jamdani Saree" data-price="₹7,200" data-description="A fine muslin textile with intricate supplementary weft work. This Dhakai Jamdani is a testament to fine craftsmanship." data-img-src="assets/4.jpeg">
+                        <img src="assets/4.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+4'" alt="Saree 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Linen Saree" data-price="₹2,999" data-description="Breathable and stylish, this pure linen saree is perfect for summer elegance. Comes in a beautiful pastel shade." data-img-src="assets/5.jpeg">
+                        <img src="assets/5.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+5'" alt="Saree 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Kanjivaram Silk" data-price="₹18,500" data-description="A South Indian classic, this Kanjivaram silk saree features contrasting borders and a rich pallu." data-img-src="assets/6.jpeg">
+                        <img src="assets/6.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+6'" alt="Saree 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Baluchari Saree" data-price="₹8,800" data-description="A traditional Baluchari saree from Bishnupur, featuring mythological scenes woven into the pallu." data-img-src="assets/7.jpeg">
+                        <img src="assets/7.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+7'" alt="Saree 7" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Chiffon Saree" data-price="₹2,300" data-description="A light and airy printed chiffon saree, perfect for casual outings and parties. Easy to drape and carry." data-img-src="assets/8.jpeg">
+                        <img src="assets/8.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+8'" alt="Saree 8" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Georgette Saree" data-price="₹3,100" data-description="Elegant georgette saree with subtle sequin work. A modern choice for evening wear." data-img-src="assets/9.jpeg">
+                        <img src="assets/9.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+9'" alt="Saree 9" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Rajbangshi Paat" data-price="Price on Request" data-description="A traditional Rajbangshi design on paat (silk) saree, reflecting the local culture of North Bengal." data-img-src="assets/10.jpeg">
+                        <img src="assets/10.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+10'" alt="Saree 10" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Murshidabad Silk" data-price="₹3,500" data-description="Known for its lightweight and smooth texture, this Murshidabad silk saree has a beautiful hand-painted design." data-img-src="assets/11.jpeg">
+                        <img src="assets/11.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+11'" alt="Saree 11" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Batik Print Saree" data-price="₹2,200" data-description="A cotton mulmul saree with traditional wax-resist batik printing. Vibrant, comfortable, and artistic." data-img-src="assets/12.jpeg">
+                        <img src="assets/12.jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Saree+12'" alt="Saree 12" class="w-full h-full object-cover">
+                    </div>
+                    <!-- To add more, copy the div block above and change the data -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PAGE: KURTIS
+        -->
+        <section id="kurtis-page" class="page-content hidden">
+            <div class="container mx-auto px-6 py-20">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h1 class="text-5xl font-bold font-serif text-brand-primary mb-6">Kurtis — Comfort Meets Sophistication</h1>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        The modern woman deserves clothing that moves with her life. Our kurti collection features hand-block prints, delicate embroidery, and contemporary cuts that honor our cultural roots.
+                    </p>
+                </div>
+                
+                <!-- NEW: Scrolling BG Section -->
+                <div class="scrolling-bg-section mb-16">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4">
+                        Effortless Style, Every Day
+                    </h2>
+                </div>
+
+                <!-- Kurti Gallery -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Add your 30+ kurti images here -->
+                    <div class="gallery-item cursor-pointer" data-name="Jaipuri Block Print Kurti" data-price="₹1,299" data-description="Pure cotton Jaipuri block print kurti in anarkali style. Perfect for casual outings." data-img-src="assets/kurti (1).jpeg">
+                        <img src="assets/kurti (1).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+1'" alt="Kurti 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Chikankari Kurti" data-price="₹2,499" data-description="Elegant lucknowi chikankari embroidery on soft georgette fabric. Comes with an inner lining." data-img-src="assets/kurti (2).jpeg">
+                        <img src="assets/kurti (2).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+2'" alt="Kurti 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Rayon Straight Kurti" data-price="₹999" data-description="A comfortable straight-fit rayon kurti with minimal embroidery. Ideal for office or daily wear." data-img-src="assets/kurti (3).jpeg">
+                        <img src="assets/kurti (3).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+3'" alt="Kurti 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Silk Blend Festive Kurti" data-price="₹3,100" data-description="A rich silk-blend kurti with golden thread work. Perfect for festive occasions and parties." data-img-src="assets/kurti (4).jpeg">
+                        <img src="assets/kurti (4).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+4'" alt="Kurti 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="A-Line Cotton Kurti" data-price="₹1,450" data-description="Simple and elegant A-line cotton kurti with side slits for comfortable movement." data-img-src="assets/kurti (5).jpeg">
+                        <img src="assets/kurti (5).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+5'" alt="Kurti 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Short Kurti / Tunic" data-price="₹850" data-description="A modern short kurti or tunic that pairs perfectly with jeans or trousers." data-img-src="assets/kurti (6).jpeg">
+                        <img src="assets/kurti (6).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+6'" alt="Kurti 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Kalamkari Print Kurti" data-price="₹1,699" data-description="A beautiful cotton kurti featuring traditional Kalamkari block printing." data-img-src="assets/kurti (7).jpeg">
+                        <img src="assets/kurti (7).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+7'" alt="Kurti 7" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Embroidered Denim Kurti" data-price="₹2,100" data-description="A trendy fusion of denim and traditional embroidery. Stylish and durable." data-img-src="assets/kurti (8).jpeg">
+                        <img src="assets/kurti (8).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Kurti+8'" alt="Kurti 8" class="w-full h-full object-cover">
+                    </div>
+         
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PAGE: CHURIDARS
+        -->
+        <section id="churidars-page" class="page-content hidden">
+            <div class="container mx-auto px-6 py-20">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h1 class="text-5xl font-bold font-serif text-brand-primary mb-6">Churidars — The Foundation of Elegance</h1>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        A beautiful kurti deserves the perfect companion. Our collection offers impeccably tailored bottoms in a spectrum of colors and fabrics to complete your ensemble with grace.
+                    </p>
+                </div>
+
+                <!-- NEW: Scrolling BG Section -->
+                <div class="scrolling-bg-section mb-16">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4">
+                        The Perfect Complement
+                    </h2>
+                </div>
+
+                <!-- Churidar Gallery -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Add your 30+ churidar images here -->
+                    <div class="gallery-item cursor-pointer" data-name="Classic Cotton Churidar" data-price="₹499" data-description="A classic stretch-cotton churidar in a versatile beige color. A wardrobe staple." data-img-src="assets/churidar 1 (1).jpeg">
+                        <img src="assets/churidar 1 (1).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+1'" alt="Churidar 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Embroidered Salwar" data-price="₹899" data-description="A comfortable Patiala-style salwar with delicate embroidery at the bottom." data-img-src="assets/churidar 1 (2).jpeg">
+                        <img src="assets/churidar 1 (2).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+2'" alt="Churidar 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Silk Blend Palazzo" data-price="₹1,200" data-description="Wide-leg palazzo pants in a rich silk-blend fabric. Perfect for pairing with festive kurtis." data-img-src="assets/churidar 1 (3).jpeg">
+                        <img src="assets/churidar 1 (3).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+3'" alt="Churidar 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="White Cotton Leggings" data-price="₹399" data-description="Ankle-length white cotton leggings with stretch. Pairs with almost any kurti." data-img-src="assets/churidar 1 (4).jpeg">
+                        <img src="assets/churidar 1 (4).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+4'" alt="Churidar 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Printed Cotton Salwar" data-price="₹750" data-description="Soft cotton salwar with a subtle all-over print. Comfortable and stylish." data-img-src="assets/churidar 1 (5).jpeg">
+                        <img src="assets/churidar 1 (5).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+5'" alt="Churidar 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Cigarette Pants" data-price="₹1,100" data-description="Modern and chic, these tailored cigarette pants give a sharp look to any kurti." data-img-src="assets/churidar 1 (6).jpeg">
+                        <img src="assets/churidar 1 (6).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+6'" alt="Churidar 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Dhoti Pants" data-price="₹950" data-description="A trendy pair of rayon dhoti pants. Comfortable and perfect for a fusion look." data-img-src="assets/churidar 1 (7).jpeg">
+                        <img src="assets/churidar 1 (7).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+7'" alt="Churidar 7" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Sharara Pants" data-price="₹1,800" data-description="Flowy and festive sharara pants with a Gota-Patti border. Instantly elevates your look." data-img-src="assets/churidar 1 (8).jpeg">
+                        <img src="assets/churidar 1 (8).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Churidar+8'" alt="Churidar 8" class="w-full h-full object-cover">
+                    </div>
+                  
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PAGE: WEDDING BENARASI
+        -->
+        <section id="benarasi-page" class="page-content hidden">
+            <div class="container mx-auto px-6 py-20">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h1 class="text-5xl font-bold font-serif text-brand-primary mb-6">Wedding Benarasi — Dreams Come to Life</h1>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Your wedding day deserves the extraordinary. Step into our exclusive Benarasi collection, where pure silk, intricate zari work, and designs that have adorned generations of brides come together. This is an investment in heirloom beauty.
+                    </p>
+                </div>
+
+                <!-- NEW: Scrolling BG Section -->
+                <div class="scrolling-bg-section mb-16">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4">
+                        Your Heirloom Moment Awaits
+                    </h2>
+                </div>
+
+                <!-- Wedding Benarasi Gallery -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Add your 30+ benarasi images here -->
+                    <div class="gallery-item cursor-pointer" data-name="Royal Red Bridal Benarasi" data-price="₹45,000" data-description="The quintessential bridal saree. Pure Katan silk Benarasi in royal red with all-over gold zari jaal work." data-img-src="assets/benarasi (1).jpeg">
+                        <img src="assets/benarasi (1).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+1'" alt="Benarasi 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Pastel Pink Benarasi" data-price="₹32,000" data-description="A modern bridal choice. This pastel pink Benarasi features delicate silver zari and Meenakari work." data-img-src="assets/benarasi (2).jpeg">
+                        <img src="assets/benarasi (2).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+2'" alt="Benarasi 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Katan Silk in Rani Pink" data-price="₹28,500" data-description="A vibrant Rani pink Katan silk saree with a contrasting border and heavy pallu. Perfect for receptions." data-img-src="assets/benarasi (3).jpeg">
+                        <img src="assets/benarasi (3).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+3'" alt="Benarasi 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Deep Bottle Green Saree" data-price="₹38,000" data-description="A unique and regal bottle green Benarasi with antique zari work. A true heirloom piece." data-img-src="assets/benarasi (4).jpeg">
+                        <img src="assets/benarasi (4).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+4'" alt="Benarasi 4" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Tussar Georgette Benarasi" data-price="₹22,000" data-description="Lighter than Katan silk, this Tussar Georgette Benarasi offers a beautiful drape and intricate patterns." data-img-src="assets/benarasi (5).jpeg">
+                        <img src="assets/benarasi (5).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+5'" alt="Benarasi 5" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Ivory and Gold Saree" data-price="₹35,000" data-description="An elegant and serene ivory Benarasi with rich gold zari work. Perfect for the minimalist, classic bride." data-img-src="assets/benarasi (6).jpeg">
+                        <img src="assets/benarasi (6).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+6'" alt="Benarasi 6" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Satin Silk Benarasi" data-price="₹29,999" data-description="A lustrous satin silk Benarasi that gleams beautifully under lights. Soft, smooth, and regal." data-img-src="assets/benarasi (7).jpeg">
+                        <img src="assets/benarasi (7).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+7'" alt="Benarasi 7" class="w-full h-full object-cover">
+                    </div>
+                    <div class="gallery-item cursor-pointer" data-name="Royal Blue Benarasi" data-price="₹36,500" data-description="A striking royal blue Benarasi saree with a heavy gold border, fit for a queen." data-img-src="assets/benarasi (8).jpeg">
+                        <img src="assets/benarasi (8).jpeg" onerror="this.src='https://placehold.co/400x500/FDFBF5/6D291E?text=Benarasi+8'" alt="Benarasi 8" class="w-full h-full object-cover">
+                    </div>
+            
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          PAGE: VISIT US
+        -->
+        <section id="visit-page" class="page-content hidden">
+            <div class="container mx-auto px-6 py-20">
+                <h1 class="text-5xl font-bold font-serif text-center text-brand-primary mb-20">We'd Love to Welcome You</h1>
+                
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <!-- Left Column: Text Content -->
+                    <div class="lg:w-1/2">
+                        <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                            There's a warmth to discovering fashion in person that no screen can replicate. We invite you to experience our collection with your own eyes, hands, and heart. Walk through our boutique, feel the difference between silk varieties, and let our family share stories about the artisans behind each piece.
+                        </p>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-8">
+                            Shopping for ethnic wear is an intimate experience. You'll find guidance without pressure, expertise without pretension, and a genuine desire to help you discover pieces that feel authentically you.
+                        </p>
+
+                        <!-- Contact Details Box -->
+                        <div class="bg-white rounded-lg shadow-xl p-8 border-t-4 border-brand-secondary">
+                            <h2 class="text-3xl font-serif font-bold text-brand-primary mb-6">Visit Modern Saree Palace</h2>
+                            <div class="space-y-5 text-gray-700 text-lg">
+                                <div>
+                                    <h4 class="font-bold text-brand-primary">Address:</h4>
+                                    <p>Modern Saree Palace, [Busstand], [Uttar kamakhyaguri]</p>
+                                    <p>[Alipurduar], West Bengal — [736202]</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-primary">Phone:</h4>
+                                    <p>+91 [7318732525]</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-primary">Store Hours:</h4>
+                                    <p>Sunday – Monday: 09:00 AM – 10:00 PM</p>
+                                    <p>Friday: closed</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Map -->
+                    <div class="lg:w-1/2">
+    <a href="https://maps.app.goo.gl/KQaRbrNgWrXEXRPJ8" target="_blank" rel="noopener noreferrer">
+        <img src="assets/map.jpeg" 
+             onerror="this.src='https://placehold.co/800x700/EAA800/2a2a2a?text=Find+Us+Here'" 
+             alt="Map to Modern Saree Palace" 
+             class="rounded-lg shadow-xl w-full h-full object-cover min-h-[400px] gallery-item">
+    </a>
+</div>
+
+
+                <!-- NEW: Scrolling BG Section -->
+                <div class="scrolling-bg-section my-20">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-white max-w-2xl px-4 italic">
+                        We Look Forward to Meeting You
+                    </h2>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-[999] transition-opacity duration-300">
+        <div id="modal-content-box" class="relative bg-white rounded-lg shadow-xl max-w-4xl w-full mx-auto overflow-hidden transform transition-all duration-300 opacity-0 scale-95">
+            <!-- Close Button -->
+            <button id="modal-close-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 max-h-[90vh]">
+                <!-- Image -->
+                <div class="md:h-auto overflow-hidden bg-gray-100">
+                    <img id="modal-img" src="https://placehold.co/600x800/FDFBF5/6D291E?text=Product" alt="Product Image" class="w-full h-full object-cover">
+                </div>
+                <!-- Details -->
+                <div class="p-8 md:p-10 flex flex-col overflow-y-auto">
+                    <h2 id="modal-name" class="text-3xl font-serif font-bold text-brand-primary mb-3">Product Name</h2>
+                    <p id="modal-price" class="text-2xl font-semibold text-brand-secondary mb-6">₹0.00</p>
+                    <h4 class="text-lg font-bold text-gray-800 mb-2">Description</h4>
+                    <p id="modal-desc" class="text-gray-700 leading-relaxed mb-8">Product description goes here...</p>
+                    <div class="mt-auto">
+                        <button onclick="showPage('visit-page'); closeModal();" class="w-full bg-brand-primary text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                            Enquire Now / Visit Our Store
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-brand-cream mt-20">
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Column 1: Brand & About -->
+                <div class="md:col-span-2">
+                    <h4 class="text-3xl font-serif font-bold mb-4 text-white">Modern Saree Palace</h4>
+                    <p class="text-gray-400 leading-relaxed max-w-lg">
+                        A family-owned heritage boutique in North Bengal, celebrating the rich tapestry of our region's cultures. We offer handpicked sarees, kurtis, and bridal wear that honor craftsmanship and embrace style.
+                    </p>
+                </div>
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-xl font-serif font-bold mb-4 text-white">Explore</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="event.preventDefault(); showPage('home-page')" class="text-gray-400 hover:text-brand-secondary transition-colors">Home</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('about-page')" class="text-gray-400 hover:text-brand-secondary transition-colors">About Us</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('sarees-page')" class="text-gray-400 hover:text-brand-secondary transition-colors">Sarees</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('kurtis-page')" class="text-gray-400 hover:text-brand-secondary transition-colors">Kurtis</a></li>
+                        <li><a href="#" onclick="event.preventDefault(); showPage('visit-page')" class="text-gray-400 hover:text-brand-secondary transition-colors">Visit Us</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Contact -->
+                <div>
+                    <h4 class="text-xl font-serif font-bold mb-4 text-white">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>[Busstand], [Uttar Kamkhyaguri]</li>
+                        <li>[Kamakhyaguri], Alipuduar</li>
+                        <li>+91 [7318732525]</li>
+                        <li>Sun-Mon: 09am - 10pm</li>
+                        <li>Friday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; <span id="current-year"></span> Modern Saree Palace. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- Page Navigation Logic ---
+        const allPages = document.querySelectorAll('.page-content');
+        const allNavLinks = document.querySelectorAll('.nav-link');
+        const collectionsButton = document.getElementById('nav-collections');
+        
+        // --- Modal Logic ---
+        const modal = document.getElementById('product-modal');
+        const modalContent = document.getElementById('modal-content-box');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const modalImg = document.getElementById('modal-img');
+        const modalName = document.getElementById('modal-name');
+        const modalPrice = document.getElementById('modal-price');
+        const modalDesc = document.getElementById('modal-desc');
+
+        function showPage(pageId) {
+            // Hide all pages
+            allPages.forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show the target page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+            
+            // Update active nav link
+            allNavLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.getElementById(`nav-${pageId}`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+
+                // If it's a collection item, also highlight the main "Our Collections" button
+                if (pageId.includes('sarees') || pageId.includes('kurtis') || pageId.includes('churidars') || pageId.includes('benarasi')) {
+                    collectionsButton.classList.add('active');
+                }
+            }
+            
+            // On home, make sure collections isn't active
+            if (pageId === 'home-page') {
+                collectionsButton.classList.remove('active');
+            }
+
+            // Scroll to top of the page smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Close mobile menu if open
+            closeMenu();
+        }
+        
+        function openModal(item) {
+            const name = item.getAttribute('data-name') || "Product Name";
+            const price = item.getAttribute('data-price') || "Price on Request";
+            const description = item.getAttribute('data-description') || "No description available. Please visit our store for more details.";
+            const imgSrc = item.getAttribute('data-img-src') || "https://placehold.co/600x800/FDFBF5/6D291E?text=Product";
+            
+            modalImg.src = imgSrc;
+            // Use innerHTML to allow for simple formatting like line breaks if needed
+            modalName.innerHTML = name; 
+            modalPrice.innerHTML = price;
+            modalDesc.innerHTML = description;
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // --- Mobile Menu Logic ---
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+        
+        // --- Initialization ---
+        function init() {
+            // Show Home page by default
+            showPage('home-page');
+            
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // --- Modal Event Listeners ---
+            
+            // 1. Listen for clicks on gallery items
+            document.body.addEventListener('click', function(e) {
+                const galleryItem = e.target.closest('.gallery-item');
+                // Ensure we're not clicking the ones on the home page 'Our Collections' section
+                const galleryPage = e.target.closest('#sarees-page, #kurtis-page, #churidars-page, #benarasi-page');
+                
+                if (galleryItem && galleryPage) {
+                    e.preventDefault();
+                    openModal(galleryItem);
+                }
+            });
+            
+            // 2. Listen for clicks on the close button
+            modalCloseBtn.addEventListener('click', closeModal);
+            
+            // 3. Listen for clicks on the modal background (overlay)
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+        
+        // Run init on page load
+        document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
+
